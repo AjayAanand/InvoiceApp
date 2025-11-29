@@ -1,4 +1,5 @@
 export interface InvoiceFormType {
+  name: string; 
   qty: number;
   price: number;
   discountPerc: number;
@@ -6,6 +7,7 @@ export interface InvoiceFormType {
   taxPerc: number;
   tax: number;
   total: number;
+
   t_discountPerc: number;
   t_discount: number;
   t_taxPerc: number;
@@ -13,7 +15,8 @@ export interface InvoiceFormType {
 }
 
 export const emptyForm = (): InvoiceFormType => ({
-  qty: 1,
+  name: "", 
+  qty: 0,
   price: 0,
   discountPerc: 0,
   discount: 0,

@@ -3,20 +3,23 @@ import { View, StyleSheet } from "react-native";
 import { TextInput, Text } from "react-native-paper";
 import { InvoiceFormType } from "../utils/calculations";
 
-interface Props {
+export default function InvoiceForm({
+  form,
+  onChange,
+}: {
   form: InvoiceFormType;
   onChange: (field: keyof InvoiceFormType, value: string) => void;
-}
-
-export default function InvoiceForm({ form, onChange }: Props) {
+}) {
   const field = (label: string, key: keyof InvoiceFormType) => (
     <TextInput
       mode="outlined"
       label={label}
-      keyboardType="numeric"
-      value={form[key] === 0 ? "" : String(form[key])}
+      keyboardType={key === "name" ? "default" : "numeric"}
+      value={key === "name" ? form[key] : form[key] === 0 ? "" : String(form[key])}
       onChangeText={(v) => onChange(key, v)}
-      onBlur={() => onChange(key, form[key] === 0 ? "0" : String(form[key]))}
+      onBlur={() => {
+        if (key !== "name") onChange(key, String(form[key]));
+      }}
       style={styles.input}
     />
   );
@@ -38,19 +41,14 @@ export default function InvoiceForm({ form, onChange }: Props) {
         {field("Tax", "tax")}
       </View>
 
-      <Text style={styles.total}>Total: {form.total}</Text>
+      <Text style={styles.total}>Total: ₹{form.total}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  input: {
-    width: "48%",
-    marginBottom: 14,
-  },
-  total: { fontSize: 22, fontWeight: "700", marginTop: 10 },
+  row: { flexDirection: "row", justifyContent: "space-between" },
+  input: { width: "48%", marginBottom: 12 },
+  fullInput: { width: "100%", marginBottom: 16 },
+  total: { fontSize: 20, fontWeight: "700", marginTop: 10 },
 });
